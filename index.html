@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="950 Digital Mechanical Parts Library - University of Wasit">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>950 | Digital Mechanical Parts Library</title>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+  <div class="brand"><div class="brand-mark">950</div><div><b>950</b><small id="brandSub">المكتبة الرقمية للقطع الميكانيكية</small></div></div>
+  <button class="icon-btn" id="langBtn">EN</button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="institution">University of Wasit<br><span>Faculty of Engineering</span><br><span>Mechanical Engineering Department</span></div>
+    <button class="nav active" data-page="home">⌂ <span data-i18n="home">الرئيسية</span></button>
+    <button class="nav" data-page="library">▦ <span data-i18n="library">مكتبة القطع</span></button>
+    <button class="nav" data-page="upload">＋ <span data-i18n="upload">رفع قطعة</span></button>
+    <button class="nav" data-page="review">✓ <span data-i18n="review">مراجعة الملفات</span><em id="pendingBadge">0</em></button>
+    <button class="nav" data-page="about">ⓘ <span data-i18n="about">عن المكتبة</span></button>
+    <div class="side-note">Prototype v1.0<br>Local demonstration</div>
+  </aside>
+  <main class="content">
+    <section id="home" class="page active">
+      <div class="hero">
+        <div><div class="eyebrow">UNIVERSITY OF WASIT · UOS</div><h1>950 <span data-i18n="heroTitle">المكتبة الرقمية للقطع الميكانيكية</span></h1>
+        <p data-i18n="heroText">منصة لحفظ النماذج الرقمية للقطع الميكانيكية ومشاركتها وإعادة استخدامها.</p>
+        <button class="primary" data-go="library" data-i18n="browse">استعراض المكتبة</button></div>
+        <div class="hero-cube">⚙</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="statParts">0</span><small data-i18n="publishedParts">قطع منشورة</small></div>
+        <div class="stat"><span id="statPending">0</span><small data-i18n="pendingFiles">بانتظار المراجعة</small></div>
+        <div class="stat"><span id="statCategories">5</span><small data-i18n="categories">تصنيفات</small></div>
+      </div>
+      <div class="section-head"><div><h2 data-i18n="recent">أحدث القطع</h2><p data-i18n="recentHint">نماذج متاحة داخل المكتبة</p></div><button class="text-btn" data-go="library" data-i18n="viewAll">عرض الكل ←</button></div>
+      <div id="recentGrid" class="parts-grid"></div>
+      <div class="notice"><b data-i18n="prototypeTitle">تنبيه النسخة التجريبية</b><p data-i18n="prototypeText">البيانات والملفات محفوظة على هذا الجهاز فقط. النشر المشترك والحسابات الفعلية يتطلبان إعداد خادم مركزي.</p></div>
+    </section>
+
+    <section id="library" class="page">
+      <div class="page-title"><div><h1 data-i18n="library">مكتبة القطع</h1><p data-i18n="libraryHint">ابحث عن نموذج ميكانيكي أو تصفح التصنيفات</p></div><button class="primary" data-go="upload" data-i18n="addPart">＋ إضافة قطعة</button></div>
+      <div class="filters"><input id="searchInput" placeholder="ابحث باسم القطعة أو الوصف..." data-placeholder="searchPlaceholder"><select id="categoryFilter"><option value="">كل التصنيفات</option><option>Shaft</option><option>Bearing</option><option>Gear</option><option>Housing</option><option>Other</option></select></div>
+      <div id="libraryGrid" class="parts-grid"></div>
+      <div id="emptyLibrary" class="empty hidden" data-i18n="emptyLibrary">لا توجد قطع مطابقة لبحثك.</div>
+    </section>
+
+    <section id="upload" class="page">
+      <div class="page-title"><div><h1 data-i18n="uploadTitle">إضافة قطعة ميكانيكية</h1><p data-i18n="uploadHint">أدخل بيانات القطعة وارفع ملف النموذج الرقمي</p></div></div>
+      <form id="uploadForm" class="form-card">
+        <div class="form-grid">
+          <label><span data-i18n="partName">اسم القطعة *</span><input name="name" required maxlength="80" placeholder="مثال: Drive Shaft"></label>
+          <label><span data-i18n="category">التصنيف *</span><select name="category" required><option value="">اختر التصنيف</option><option>Shaft</option><option>Bearing</option><option>Gear</option><option>Housing</option><option>Other</option></select></label>
+          <label><span data-i18n="material">المادة</span><input name="material" placeholder="مثال: Steel"></label>
+          <label><span data-i18n="method">طريقة الحصول على النموذج</span><select name="method"><option>3D Scanning</option><option>Manual Measurement</option><option>Image-based Reconstruction</option><option>Original CAD</option></select></label>
+          <label><span data-i18n="dimensions">الأبعاد</span><input name="dimensions" placeholder="L × W × H (mm)"></label>
+          <label><span data-i18n="partFile">ملف القطعة (STL أو STEP) *</span><input name="file" type="file" accept=".stl,.step,.stp,.3mf" required></label>
+          <label class="full"><span data-i18n="description">الوصف وملاحظات القياس</span><textarea name="description" rows="4" placeholder="اكتب وصفاً مختصراً للقطعة ومصدر القياسات..."></textarea></label>
+        </div>
+        <div class="file-hint" data-i18n="fileHint">النسخة الحالية تحفظ الملفات محلياً داخل المتصفح. تجنب الملفات الكبيرة جداً.</div>
+        <button class="primary wide" type="submit" data-i18n="submitReview">إرسال للمراجعة</button>
+      </form>
+    </section>
+
+    <section id="review" class="page">
+      <div class="page-title"><div><h1 data-i18n="reviewTitle">مراجعة الملفات</h1><p data-i18n="reviewHint">اعتماد القطع قبل ظهورها في المكتبة العامة</p></div></div>
+      <div class="rolebar"><label><span data-i18n="demoRole">الدور التجريبي</span><select id="roleSelect"><option value="admin">Administrator / مدير النظام</option><option value="reviewer">Supervisor / مشرف</option><option value="user">Student / طالب أو باحث</option></select></label><small data-i18n="roleHint">تبديل الدور هنا للعرض التجريبي فقط، وليس نظام صلاحيات آمن.</small></div>
+      <div id="reviewList"></div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="page-title"><div><h1 data-i18n="about">عن المكتبة</h1><p>950 Digital Mechanical Parts Library</p></div></div>
+      <div class="form-card about-card">
+        <div class="about-logo">950</div>
+        <h2>University of Wasit (UOS)</h2>
+        <h3>Faculty of Engineering</h3><h3>Mechanical Engineering Department</h3>
+        <p data-i18n="aboutText">مكتبة رقمية مقترحة لحفظ وإدارة النماذج ثلاثية الأبعاد للقطع الميكانيكية، بهدف دعم التعليم والبحث وإعادة تصنيع قطع الغيار.</p>
+        <div class="about-list"><div>• <b data-i18n="about1">حفظ النماذج الرقمية وبياناتها الفنية</b></div><div>• <b data-i18n="about2">مراجعة الملفات قبل اعتمادها</b></div><div>• <b data-i18n="about3">إتاحة البحث والتنزيل وإعادة الاستخدام</b></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="detailModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="detailContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/STLLoader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
